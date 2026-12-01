@@ -9,7 +9,8 @@ const devices = {
   desktop: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 },
   mobile: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
 };
-const browser = await chromium.launch();
+// GPU=1 draws with the real graphics chip: 3D intros (Prador's car) barely move on headless software rendering
+const browser = await chromium.launch(process.env.GPU ? { args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] } : {});
 for (const [slug, pages] of Object.entries(all)) {
   if (only.length && !only.includes(slug)) continue;
   const dir = `public/images/projects/${slug}`;
@@ -17,10 +18,11 @@ for (const [slug, pages] of Object.entries(all)) {
   for (const [device, opts] of Object.entries(devices)) {
     const ctx = await browser.newContext({ ...opts, colorScheme: 'dark' });
     const page = await ctx.newPage();
-    for (const { url, name, hideText } of pages) {
+    for (const { url, name, hideText, wait } of pages) {
       try {
         await page.goto(url, { waitUntil: 'networkidle', timeout: 45000 });
-        await page.waitForTimeout(1500);
+        // some sites play an intro first (Prador's car drives in): wait as long as the page needs
+        await page.waitForTimeout(wait ?? 1500);
         if (hideText) {
           // Hide every short row whose text mentions hideText (e.g. a commit line naming a co-author).
           await page.evaluate((terms) => {

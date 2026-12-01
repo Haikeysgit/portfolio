@@ -59,11 +59,18 @@
   "prador": [
     {
       "url": "https://www.prador.co.uk/",
-      "name": "home"
+      "name": "home",
+      "wait": 14000
     },
     {
-      "url": "https://www.prador.co.uk/#booking",
-      "name": "booking"
+      "url": "https://www.prador.co.uk/?go=book",
+      "name": "booking",
+      "wait": 14000
+    },
+    {
+      "url": "https://www.prador.co.uk/?go=method",
+      "name": "method",
+      "wait": 14000
     }
   ],
   "tektradoor": [

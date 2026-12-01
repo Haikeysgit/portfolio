@@ -9,7 +9,7 @@ interface Props {
 }
 const p = Astro.props.project.data;
 // Demos that exist so far. A project whose demo is not built yet falls back to its screenshots.
-const built = ['squadjar', 'kedge', 'hsbyfiona', 'bulkhead'];
+const built = ['squadjar', 'kedge', 'hsbyfiona', 'bulkhead', 'prador'];
 const hasDemo = p.demo !== undefined && built.includes(p.demo);
 const extra =
   p.demo === 'kedge' ? 'The runs it replays are real.'

@@ -1,33 +1,60 @@
 ---
 name: "Prador"
 tracks: ["app"]
-summary: "Booking system for a UK car detailing business. Customers book without an account and both sides get an email."
-proof: "Live client project."
-stack: ["Next.js", "TypeScript", "Tailwind"]
+summary: "Booking site for a London mobile car wash, with a 3D car intro, Stripe deposits checked on the server, and an owner dashboard for his phone."
+proof: "Live and taking real deposits. Built solo."
+role: "Solo full stack engineer."
+stack: ["Next.js", "TypeScript", "Three.js", "Postgres", "Stripe", "Webhooks"]
 links:
   - { label: "Live", href: "https://www.prador.co.uk/" }
-order: 9
+order: 4.5
 cover: "/images/projects/prador/cover.webp"
 shots:
-  - { src: "/images/projects/prador/desktop-home.webp", alt: "Prador home page for a UK car detailing business", device: desktop }
-  - { src: "/images/projects/prador/desktop-booking.webp", alt: "Prador booking form: name, phone, email, service and preferred date", device: desktop }
-  - { src: "/images/projects/prador/mobile-home.webp", alt: "Prador home page for a UK car detailing business", device: mobile }
-  - { src: "/images/projects/prador/mobile-booking.webp", alt: "Prador booking form: name, phone, email, service and preferred date", device: mobile }
+  - { src: "/images/projects/prador/desktop-home.webp", alt: "Prador home page: a clean red 3D car with labels for seats, dashboard, paintwork and wheels", device: desktop }
+  - { src: "/images/projects/prador/desktop-booking.webp", alt: "Prador booking sheet asking which clean, with three packages and prices", device: desktop }
+  - { src: "/images/projects/prador/desktop-method.webp", alt: "The Prador Method: six stages that spell the name", device: desktop }
+  - { src: "/images/projects/prador/mobile-home.webp", alt: "Prador home page on a phone, with the 3D car and its labels", device: mobile }
+  - { src: "/images/projects/prador/mobile-booking.webp", alt: "Prador booking sheet on a phone", device: mobile }
+  - { src: "/images/projects/prador/mobile-method.webp", alt: "The Prador Method on a phone", device: mobile }
+demo: prador
 ---
+
+import Flow from '../../components/Flow.astro';
 
 ## The problem
 
-Prador is a car detailing business in the UK. Customers wanted to book a slot quickly, without creating an account, and the business needed to hear about every booking straight away.
+Prador is a hand car wash that comes to your door anywhere in London. People find it on their phone and decide fast, so the site had to show the job at a glance and let them book in a minute, without an account. The owner also wanted a deposit at booking, to stop no-shows, and a simple way to run the day from his phone: who's next, who still owes money, who cancelled.
 
 ## What I built
 
-A booking site for the business, built as a freelance client project:
+I rebuilt the whole site from scratch:
 
-- **Booking in seconds.** Customers fill in their name, phone, email, service and preferred date, with no account.
-- **Checked on the server.** Every booking is validated on the server before anything is sent, and a bad request gets a clear error.
-- **Two emails at once.** The customer gets a confirmation and the business gets the booking, as soon as the form is submitted.
+- **A 3D car that tells the story.** The site opens on a dusty car that drives in, gets foamed, rinsed and polished, then shines. Labels show what each clean covers. The car is a compressed 3D model that loads first and is prepared for the graphics chip while it downloads, so the intro starts quickly on a phone.
+- **Booking in four steps.** Pick a clean, a day and a time, add the address, check and pay. Taken times are greyed out, and times less than 3 hours away can't be picked. All the date rules run on London time, including the days the clocks change.
+- **A 50% deposit on Stripe.** Customers pay on Stripe's own page with Apple Pay, Google Pay or a card. The time is held for 30 minutes while they pay, then freed if they don't.
+- **"You're booked" as a ticket.** A confirmation page with an Add to calendar button that opens the phone's own calendar app, or Google Calendar on Android.
+- **An owner dashboard for his phone.** Tabs for today, coming up, to collect and fully paid. Each job is a card with call and directions buttons. He can send a payment link for the rest on WhatsApp, mark it paid in cash, move a booking, or cancel it, and the page tells him whether the deposit goes back.
+
+<Flow
+  steps={[
+    { label: 'Book', note: 'clean, day, time, address' },
+    { label: 'Hold the slot', note: '30 minutes, price from the server', mine: true },
+    { label: 'Stripe', note: 'Apple Pay, Google Pay or card' },
+    { label: 'Confirm with Stripe', note: 'signed webhook or return page', mine: true },
+    { label: 'Booked once', note: 'emails sent once, owner sees it', mine: true },
+  ]}
+/>
+
+## Key decisions
+
+- **A booking only counts when Stripe says so.** The return page and Stripe's signed webhook both ask Stripe directly, and a booking is confirmed only through its own payment page, for its exact deposit, in pounds. Whichever arrives first wins; the emails go out once.
+- **Money can't double up.** Every refund carries an idempotency key and is claimed in the database first, so a double tap or a retry refunds once. If someone pays after their hold ran out and the slot has gone, they're refunded automatically, once.
+- **Built for what can go wrong.** Stripe can send messages out of order, emails can fail, and a server can stop halfway through a refund. Each of these has a recovery path, and a daily check catches anything a webhook missed.
+- **Security first on the owner side.** Sign-in uses random sessions stored in the database, not a cookie derived from the password, with limits on password guesses that hold across servers. The owner page is never cached or indexed.
+- **Plain copy, no legal tone.** The client asked that the site not read like a lawyer's. The refund rule is one plain sentence in the terms.
 
 ## Results
 
-- Live at [prador.co.uk](https://www.prador.co.uk/).
-{/* TODO(verify): no repo or session notes for Prador were available; this page only uses the previous portfolio copy. Add anything else worth saying (timeline, results). */}
+- Live at [prador.co.uk](https://www.prador.co.uk/), taking real deposits through Stripe.
+- Tested end to end in Stripe's test mode (declined cards, closed tabs, disputes, double refunds), then with a real payment and refund on the live site.
+- 115 automated tests, an independent code review whose findings were fixed test first, and Dependabot watching the dependencies.

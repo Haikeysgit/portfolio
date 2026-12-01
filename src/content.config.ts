@@ -19,7 +19,7 @@ const projects = defineCollection({
     shots: z
       .array(z.object({ src: z.string(), alt: z.string(), device: z.enum(['desktop', 'mobile']) }))
       .default([]),
-    demo: z.enum(['squadjar', 'kedge', 'hsbyfiona', 'bulkhead']).optional(),
+    demo: z.enum(['squadjar', 'kedge', 'hsbyfiona', 'bulkhead', 'prador']).optional(),
   }),
 });
 
