@@ -15,6 +15,9 @@ const MAIL =
 
 export const EMAIL = 'imisioluwa@obaseki.dev';
 
+// Calendly or Cal.com booking page for the header "Book a call" button.
+export const BOOKING_URL = 'https://calendly.com/imisiobaseki/30min';
+
 export const SOCIALS: Social[] = [
   { label: 'GitHub', href: 'https://github.com/Haikeysgit', path: siGithub.path },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/imisioluwa-obaseki-537298318/', path: LINKEDIN },

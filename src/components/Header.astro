@@ -7,7 +7,7 @@ const links = [
   { href: '/#writing', label: 'Writing' },
   { href: '/#contact', label: 'Contact' },
 ];
-import { SOCIALS } from '../data/socials';
+import { SOCIALS, BOOKING_URL } from '../data/socials';
 ---
 <header class="hdr">
   <div class="wrap row">
@@ -21,7 +21,7 @@ import { SOCIALS } from '../data/socials';
     </nav>
     <div class="right">
       <span class="hdr-toggle"><ThemeToggle /></span>
-      <a class="btn btn-primary resume desk-only" href="/Obaseki_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a class="btn btn-primary resume desk-only" href={BOOKING_URL || '/#contact'} target={BOOKING_URL ? '_blank' : undefined} rel={BOOKING_URL ? 'noopener' : undefined}>Book a call</a>
       <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu" data-menu-open>
         <span></span><span></span>
       </button>
@@ -57,7 +57,7 @@ import { SOCIALS } from '../data/socials';
 
   <div class="mm-foot wrap">
     <div class="mm-actions">
-      <a class="btn btn-primary" href="/Obaseki_Resume.pdf" target="_blank" rel="noopener">View resume</a>
+      <a class="btn btn-primary" href={BOOKING_URL || '/#contact'} target={BOOKING_URL ? '_blank' : undefined} rel={BOOKING_URL ? 'noopener' : undefined} data-menu-cta>Book a call</a>
       <ThemeToggle />
     </div>
     <ul class="mm-socials">
@@ -91,7 +91,7 @@ import { SOCIALS } from '../data/socials';
   };
   openBtn.addEventListener('click', open);
   menu.querySelector('[data-menu-close]')!.addEventListener('click', close);
-  menu.querySelectorAll('[data-menu-link]').forEach((a) => a.addEventListener('click', close));
+  menu.querySelectorAll('[data-menu-link], [data-menu-cta]').forEach((a) => a.addEventListener('click', close));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('is-open')) close(); });
   window.addEventListener('resize', () => { if (innerWidth >= 768 && menu.classList.contains('is-open')) close(); });
 

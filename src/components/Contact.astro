@@ -1,5 +1,7 @@
 ---
-import { SOCIALS, EMAIL } from '../data/socials';
+import { SOCIALS, EMAIL, BOOKING_URL } from '../data/socials';
+// Until a booking page exists, the button opens an email asking for a call.
+const bookHref = BOOKING_URL || `mailto:${EMAIL}?subject=${encodeURIComponent('Booking a call')}`;
 // Web3Forms access key. Public by design: it can only send to the inbox it was created for.
 const WEB3FORMS_KEY = '044902a1-2efc-45f2-bb4e-2d82bab2901a';
 ---
@@ -10,6 +12,7 @@ const WEB3FORMS_KEY = '044902a1-2efc-45f2-bb4e-2d82bab2901a';
       <h2 class="h2">Get in touch</h2>
       <p class="lead">Open to full-time roles and contract work in web apps, AI agents and blockchain engineering.</p>
       <a class="mail" href="mailto:imisioluwa@obaseki.dev">imisioluwa@obaseki.dev</a>
+      <div><a class="btn btn-primary book" href={bookHref} target={BOOKING_URL ? '_blank' : undefined} rel={BOOKING_URL ? 'noopener' : undefined}>Book a call</a></div>
       <ul class="socs">
         {SOCIALS.filter((s) => s.label !== 'Email').map((s) => (
           <li>
@@ -63,6 +66,7 @@ const WEB3FORMS_KEY = '044902a1-2efc-45f2-bb4e-2d82bab2901a';
   .box { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; background: var(--bg1); border: 1px solid var(--br); border-radius: 18px; padding: 44px; }
   .h2 { margin: 10px 0 12px; }
   .mail { display: inline-block; margin-top: 22px; font-size: 20px; font-weight: 800; color: var(--acc); text-decoration: none; word-break: break-all; }
+  .book { margin-top: 18px; }
   .socs { list-style: none; display: flex; gap: 18px; margin-top: 16px; }
   .socs { flex-wrap: wrap; gap: 10px; }
   .socs a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--br); border-radius: 999px; color: var(--dim); font-weight: 600; font-size: 15px; text-decoration: none; transition: color .2s, border-color .2s; }
