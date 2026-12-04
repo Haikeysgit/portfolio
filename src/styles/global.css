@@ -41,6 +41,20 @@ button { font: inherit; color: inherit; }
 .btn-primary { background: var(--acc); color: var(--bg); border-color: var(--acc); }
 .btn-primary:hover { opacity: .92; }
 
+/* Book a call: phone icon that rings every few seconds, arrow that nudges forward on hover. */
+.cta-call svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.cta-call .cta-arr { width: 14px; height: 14px; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+.cta-call:hover .cta-arr { transform: translateX(3px); }
+.ring { transform-origin: 50% 50%; animation: ring 3.6s ease-in-out 1.2s infinite; }
+@keyframes ring {
+  0%, 76%, 100% { transform: none; }
+  79% { transform: rotate(-14deg); }
+  82% { transform: rotate(12deg); }
+  85% { transform: rotate(-10deg); }
+  88% { transform: rotate(8deg); }
+  91% { transform: rotate(-4deg); }
+}
+
 .tag {
   font-family: var(--mono); font-size: 12px; letter-spacing: .04em;
   color: var(--dim); background: var(--bg2); border-radius: 4px; padding: 3px 9px;
