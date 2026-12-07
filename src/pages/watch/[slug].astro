@@ -1,0 +1,46 @@
+---
+import '../../styles/tokens.css';
+
+import { videos } from '../../data/watchVideos';
+
+export function getStaticPaths() {
+  return videos.map((v) => ({ params: { slug: v.slug }, props: { video: v } }));
+}
+const { video } = Astro.props;
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{video.title}</title>
+  </head>
+  <body>
+    <main>
+      <p class="from">From the book <strong>Edit Your Videos with Claude</strong></p>
+      <h1>{video.title}</h1>
+      <div class="frame">
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0&playsinline=1`}
+          title={video.title}
+          allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowfullscreen
+          loading="eager"
+        ></iframe>
+      </div>
+      <a class="back" href="/">obaseki.dev</a>
+    </main>
+  </body>
+</html>
+<style is:global>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); min-height: 100vh; }
+  main { max-width: 520px; margin: 0 auto; padding: 28px 18px 40px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .from { margin: 0; color: var(--dim); font-size: 14px; text-align: center; }
+  h1 { margin: 0; font-size: 22px; line-height: 1.2; text-align: center; letter-spacing: -0.01em; }
+  .frame { width: min(100%, 360px); aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #000; box-shadow: var(--shadow); }
+  iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .back { color: var(--acc); font-family: var(--mono); font-size: 13px; text-decoration: none; margin-top: 6px; }
+  .back:hover { text-decoration: underline; }
+</style>
