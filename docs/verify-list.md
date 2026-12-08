@@ -13,5 +13,4 @@ Each item is marked in the project's MDX file as a hidden `{/* TODO(verify) */}`
 ## Not on the site yet
 
 - Chogathon and Monad Metropolis results: add when announced.
-- Bulkhead code link: add when the repo goes public (after November 14).
 - Base NFT and Ethereum deployments: send a repo or contract address to turn them into a project or proof line.

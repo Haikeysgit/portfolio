@@ -2,12 +2,14 @@
 name: "Bulkhead"
 tracks: ["ai", "blockchain"]
 summary: "A firewall and contract-enforced spending cap for AI agents that hold money."
-proof: "The vault contract signed a real Bitcoin testnet payout. 77 unit tests and 7 sandbox tests pass."
-role: "Smart contract and backend engineer: the vault contract, the signer integration and the deploy scripts."
+proof: "On testnet the vault refused a payout over its cap, paid one within it in real Bitcoin, then refused a repeat during the cooldown. 96 unit tests and 7 sandbox tests pass."
+role: "Smart contract and backend engineer: the vault contract, the signer integration, the TEE attestation check and the deploy scripts."
 team: "Built with one teammate."
-status: "In progress · NEAR Hackathon, Nov 2026"
+status: "Completed · NEAR Hackathon, Nov 2026"
 stack: ["Rust", "NEAR", "Bitcoin", "TypeScript"]
-links: []
+links:
+  - { label: "Live", href: "https://bulkheadai.vercel.app" }
+  - { label: "Code", href: "https://github.com/faroukobayanju/bulkhead" }
 order: 2
 cover: "/images/projects/bulkhead/cover.webp"
 shots: []
@@ -20,16 +22,18 @@ import Flow from '../../components/Flow.astro';
 
 AI agents now hold real money, and people talk them out of it. In May 2026 a message posted on X got an agent to echo a transfer command, and its wallet automation sent about $150,000 in tokens. Prompt-injection games exist, but players have to trust that the developer runs the agent honestly, and the attack data stays private.
 
-Bulkhead is a firewall and a contract-enforced spending cap for agents that hold money. It's being built around **Drain Me**, an arena where three AI agents will guard BTC and USDC in a NEAR vault while players try to talk them into paying out. Every attempt is planned to go into an open dataset that measures the firewall's block rate. So far it runs on testnet only.
+Bulkhead is a firewall and a contract-enforced spending cap for agents that hold money. It comes with **Drain Me**, an arena where AI guards watch pots of BTC and USDC held in a NEAR vault while players try to talk them into paying out. Every attempt goes into an open dataset that measures the firewall's block rate. Everything runs on testnet.
 
 ## What I built
 
-Bulkhead is a two-person build for the NEAR Hackathon (November 1–14, 2026), still in progress. Farouk owns the agent, firewall and web app. I own the chain side:
+Bulkhead is a two-person build for the NEAR Hackathon (November 1–14, 2026). Farouk owns the agent, firewall and web app. I own the chain side:
 
 - **The vault contract** (Rust, near-sdk). It holds each tier's funds, enforces the spending cap, cooldown and number of rounds, and only accepts calls from an agent running approved code.
 - **The payout path.** The contract builds the real Bitcoin or Base USDC transaction itself and sends it to NEAR's chain signature service (MPC) to sign.
+- **The TEE check.** The contract verifies the Intel TDX attestation of an agent running in a Phala machine, against code and machines the owner approved, before that agent may ask for a payout.
 - **Time-locked owner powers.** Approving new agent code and emergency withdrawals both wait 24 hours, and pending actions are public.
-- **Deploy scripts and the Bitcoin testnet spike** that proved the payout path end to end.
+- **Deploy scripts, a reproducible build and a mainnet launch check** that refuses unsafe builds, plus the Bitcoin testnet spike that proved the payout path end to end.
+- **The public demo site.** I redesigned the website so a first-time visitor sees how the two layers work and can try an attack, and put it online.
 
 <Flow
   steps={[
@@ -52,9 +56,13 @@ Bulkhead is a two-person build for the NEAR Hackathon (November 1–14, 2026), s
 
 The plan had a hard deadline: a contract-signed Bitcoin testnet transaction by November 6, or the first working payout would move to Base. The spike met it on November 2. Getting there meant matching the exact request format the signer expects. The local test signer now rejects any other format, so tests catch the mistake.
 
+The TEE step was harder. The setup tool only supported machine versions the cloud provider no longer allowed, so I deployed the agent by hand, read its measurements from its first, failed registration, and approved those. It then registered from a real Phala TDX machine.
+
 ## Results
 
 - The vault contract signed a real Bitcoin testnet payout through NEAR's chain signatures ([transaction](https://mempool.space/testnet4/tx/a8ecea7c06b387f86349322cf025233c3f170e69a2a31f27e274e70ae89e8b1a)). Bitcoin rejected the same payout signed with a false input amount.
-- 77 unit tests and 7 sandbox tests pass.
+- On a live testnet vault the contract refused a payout over its cap, paid one within it ([313,261 sats](https://mempool.space/testnet4/tx/59fdf8079134518f3b756dff0e19c4080312150388aacf2d43f10f53ca32ae2d)), and refused a repeat during the cooldown.
+- An agent registered with the vault from a real Phala TEE, and its only key can call nothing but the vault's three agent methods.
+- 96 unit tests and 7 sandbox tests pass.
 {/* TODO(verify): the reasons in Key decisions (contract builds the tx; one asset per tier) come from the spec and handoff notes; confirm they match your thinking. */}
-- The contract has not been reviewed yet, so it is not on mainnet. The code goes public when the hackathon ends on November 14.
+- The code is public, and the [demo site](https://bulkheadai.vercel.app) runs on sample data. The contract has not had an outside review, so it is not on mainnet.
