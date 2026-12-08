@@ -4,7 +4,7 @@ const links = [
   { href: '/#top', label: 'Home' },
   { href: '/#projects', label: 'Projects' },
   { href: '/#skills', label: 'Skills' },
-  { href: '/#writing', label: 'Writing' },
+  { href: '/#certificates', label: 'Certificates' },
   { href: '/#contact', label: 'Contact' },
 ];
 import { SOCIALS, BOOKING_URL, PHONE_ICON, ARROW_ICON } from '../data/socials';
@@ -122,7 +122,7 @@ import { SOCIALS, BOOKING_URL, PHONE_ICON, ARROW_ICON } from '../data/socials';
     void ink.getBoundingClientRect();
     ink.classList.add('is-on');
   };
-  const ids = ['top', 'projects', 'skills', 'writing', 'contact'];
+  const ids = ['top', 'projects', 'skills', 'certificates', 'contact'];
   const sections = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
   if (sections.length) {
     // On the home page: the section whose top has passed the line just under the header wins.
