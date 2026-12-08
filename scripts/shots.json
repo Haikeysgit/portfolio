@@ -93,5 +93,21 @@
       "name": "repo",
       "hideText": "claude"
     }
+  ],
+  "skillsniff": [
+    {
+      "url": "https://skillsniff.vercel.app/",
+      "name": "site"
+    },
+    {
+      "url": "https://skillsniff.vercel.app/r/Haikeysgit/skillsniff/tests/fixtures/malicious/exfil-aws@8496e5b6adf4adef7d9b364d6474708057968ba2",
+      "name": "result",
+      "wait": 3500
+    },
+    {
+      "url": "https://skillsniff.vercel.app/r/anthropics/skills@c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "name": "repo",
+      "wait": 3500
+    }
   ]
 }

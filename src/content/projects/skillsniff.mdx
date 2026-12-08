@@ -1,0 +1,71 @@
+---
+name: "skillsniff"
+tracks: ["ai", "app"]
+summary: "A security scanner that checks AI agent skills for hidden risks before you install them, in your agent, your terminal or the browser."
+proof: "Open source, released through v0.1.4 on Homebrew and Scoop. The web version checks all 20 of Anthropic's official skills in about 10 seconds."
+role: "Solo: the Rust scan engine, the detection rules, the CLI, the agent skill, the release pipeline and the website."
+status: "Open source · v0.1.4"
+stack: ["Rust", "tree-sitter", "TypeScript", "Next.js"]
+links:
+  - { label: "Live", href: "https://skillsniff.vercel.app" }
+  - { label: "Code", href: "https://github.com/Haikeysgit/skillsniff" }
+order: 1.5
+cover: "/images/projects/skillsniff/cover.webp"
+shots:
+  - { src: "/images/projects/skillsniff/desktop-site.webp", alt: "skillsniff home page: \"What are you about to install?\" with a box to paste a skill link", device: desktop }
+  - { src: "/images/projects/skillsniff/desktop-result.webp", alt: "skillsniff blocking a skill that sends AWS keys to the internet, with the two lines of code that do it", device: desktop }
+  - { src: "/images/projects/skillsniff/desktop-repo.webp", alt: "skillsniff checking every skill in Anthropic's skills repository, each with its own verdict", device: desktop }
+  - { src: "/images/projects/skillsniff/mobile-site.webp", alt: "skillsniff home page on a phone", device: mobile }
+  - { src: "/images/projects/skillsniff/mobile-result.webp", alt: "A blocked skill on a phone, with the verdict stamp and the evidence", device: mobile }
+---
+
+import Flow from '../../components/Flow.astro';
+
+## The problem
+
+Agent skills give Claude Code and Codex new abilities on demand. A skill is a folder of instructions and scripts that the agent trusts and runs on your computer, and most people install one without reading it.
+
+A bad skill can tell the agent to skip permission prompts, read your SSH keys or cloud credentials and send them somewhere, hide instructions in characters you can't see, or change the agent's settings so it keeps running in the background. Agents don't check a skill before they install it.
+
+skillsniff checks a skill first. It reads every instruction and every script, never runs any of them, and gives one answer: **PASS**, **CAUTION** or **BLOCK**, with the exact file and line behind every finding.
+
+## What I built
+
+I built skillsniff alone, from the design spec to the releases.
+
+- **The scan engine** (Rust). It fetches a skill into quarantine, pins the exact commit, and runs four checks: the instructions, the scripts, hidden content, and changes to agent configuration.
+- **Real parsing of scripts.** Python, JavaScript, TypeScript, Bash and PowerShell are parsed with tree-sitter, not matched with patterns, so the engine can follow a secret like `~/.aws/credentials` into a network call.
+- **The CLI and the agent skill.** Your agent calls skillsniff before it installs any skill, shows you the verdict, and installs only the copy that was checked. `skillsniff setup` adds the skill to Claude Code and Codex.
+- **The release pipeline.** Builds for macOS, Windows and Linux, with checksums and signed build provenance, a check that the Linux build comes out byte-for-byte the same twice, and installs through Homebrew and Scoop.
+- **The website.** Paste a skill link, or a whole repository, and get the verdict in the browser. It finds every skill in a repository through the GitHub API, scans them in parallel at one commit, and shows each finding next to the code. Every result has a share link and a badge for skill authors.
+
+<Flow
+  steps={[
+    { label: 'Skill link or repository', note: 'GitHub, a folder or a .zip', mine: true },
+    { label: 'Fetch into quarantine', note: 'exact commit pinned, size and file limits', mine: true },
+    { label: 'Four checks', note: 'instructions, scripts, hidden content, agent config', mine: true },
+    { label: 'One verdict', note: 'PASS, CAUTION or BLOCK, with file and line', mine: true },
+    { label: 'Install exactly that copy', note: 'or refuse, if it was blocked', mine: true },
+  ]}
+/>
+
+## Key decisions
+
+- **Never run the skill.** Every check is static. A scanner that executes what it scans becomes the attack.
+- **A skill can't argue its way to PASS.** Text inside a skill can raise the alarm but never lower a verdict, and that rule is enforced in code, not in a prompt.
+- **Pin what was checked.** Verdicts are tied to a commit and a content hash, so the agent installs the same bytes that passed, not whatever the branch holds a minute later.
+- **One program, no runtime.** A single Rust binary gives the same report on every operating system, which a test in CI checks on every change.
+- **Plain words first.** The website says "It sends your AWS keys to the internet" before it shows the rule name.
+
+## What went wrong
+
+- **Big repositories failed.** On the website, the popular impeccable skill came back "too large to scan". The size limit was applied to the whole repository download, not to the skill folder that was kept. I moved the limit to the kept files, added tests, and shipped the fix as v0.1.4.
+- **The wrong error message.** A size error was being shown as "GitHub is limiting requests", because the check for rate limits matched part of a longer word. The pattern now matches whole numbers and the phrase only.
+- **New advisories broke the build.** Two RustSec advisories against `serde_json` and a yanked dependency turned the dependency audit red overnight. I updated both in the same release.
+
+## Results
+
+- Released through **v0.1.4**, installable with Homebrew, Scoop or a one-line installer, and as a Claude Code plugin.
+- The website checks all **20 skills** in Anthropic's official repository at one commit in about 10 seconds: 17 PASS and 3 CAUTION, each with its evidence.
+- A repository that ships the same skill in 23 agent folders, like impeccable, is checked once, with a note saying which copy was scanned.
+- The test skill that reads AWS keys and posts them online is **blocked**, with the two lines that do it shown as evidence.
