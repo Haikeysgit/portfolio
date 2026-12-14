@@ -40,7 +40,7 @@ const steps = [
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11" /><path d="m7 11 5 5 5-5" /><path d="M5 20h14" /></svg>
           Download the free PDF
         </a>
-        <span class="facts">Free · 20 pages · PDF</span>
+        <span class="facts">Free · 20 pages · PDF<span data-book-count hidden></span></span>
       </div>
     </div>
     <a class="cover" href={PDF} download={FILE} rel="nofollow" aria-label="Download the book">
@@ -118,6 +118,20 @@ const steps = [
 
   <BookFeedback />
 </Base>
+
+<script>
+  // Shows the download count from the first download. If the counter is unavailable, nothing shows.
+  const el = document.querySelector<HTMLElement>('[data-book-count]');
+  if (el) {
+    fetch('/api/downloads')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        const n = d && typeof d.count === 'number' ? d.count : 0;
+        if (n >= 1) { el.textContent = ` · ${n.toLocaleString('en')} ${n === 1 ? 'download' : 'downloads'}`; el.hidden = false; }
+      })
+      .catch(() => {});
+  }
+</script>
 
 <style>
   .hero {
