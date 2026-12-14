@@ -1,0 +1,190 @@
+---
+import Base from '../layouts/Base.astro';
+import { BOOKING_URL } from '../data/socials';
+
+const PDF = '/book/edit-your-videos-with-claude.pdf';
+const FILE = 'Edit-Your-Videos-with-Claude.pdf';
+
+const pairs = [
+  { name: 'Bank transfers', before: 'bank-before', after: 'bank-after' },
+  { name: 'A $50,000 giveaway', before: 'giveaway-before', after: 'giveaway-after-en' },
+];
+
+const chapters = [
+  { n: '1', t: 'Set up your Claude', d: 'Get Claude Pro, paste one prompt, and Claude installs everything. You do this once.' },
+  { n: '2', t: 'Your first video', d: 'From a raw clip to a finished edit, step by step.' },
+  { n: '3', t: 'Be creative, without copying', d: 'Prompts that get brilliant edits, and how to learn from a creator you like without copying them.' },
+  { n: '4', t: 'Going further', d: 'A full real example, turning a video into another language, and fixes for common problems.' },
+  { n: '+', t: 'Prompt pack', d: 'Short prompts for every moment, ready to copy.' },
+];
+
+const steps = [
+  { t: 'Set up once', d: 'Paste the setup prompt and let Claude install the tools.' },
+  { t: 'Send your video', d: 'Copy its path, paste it into Claude, and say what you want.' },
+  { t: 'Prompt until you love it', d: 'Bigger captions, more motion, a warmer colour. Each change is one message.' },
+];
+---
+<Base
+  title="Edit your videos with Claude | Free book by Imisioluwa Obaseki"
+  description="A free 20-page book: captions, motion graphics and smooth zooms for talking-head videos, made by telling Claude what you want. No code, no editing software."
+  image="/book/cover.jpg"
+>
+  <section class="wrap hero">
+    <div class="copy">
+      <p class="label">Free book</p>
+      <h1>Edit your videos with Claude</h1>
+      <p class="lead">Captions, motion graphics and smooth zooms for your talking-head videos, the kind of edit people think a pro made. You describe it, Claude builds it.</p>
+      <div class="cta">
+        <a class="btn btn-primary dl" href={PDF} download={FILE}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11" /><path d="m7 11 5 5 5-5" /><path d="M5 20h14" /></svg>
+          Download the free PDF
+        </a>
+        <span class="facts">Free · 20 pages · PDF</span>
+      </div>
+    </div>
+    <a class="cover" href={PDF} download={FILE} aria-label="Download the book">
+      <img src="/book/cover.jpg" alt="Cover of the book Edit your videos with Claude, by Imisioluwa Obaseki" width="800" height="1134" />
+    </a>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <p class="label">Before and after</p>
+      <h2 class="h2">Same clip, before and after</h2>
+      <p class="sub">Two real videos edited with the method in the book. Press play.</p>
+    </div>
+    <div class="pairs">
+      {pairs.map((p) => (
+        <figure class="pair">
+          <figcaption>{p.name}</figcaption>
+          <div class="vids">
+            <div class="vid">
+              <span class="tag">Before</span>
+              <video controls playsinline preload="none" poster={`/book-videos/${p.before}.jpg`} src={`/book-videos/${p.before}.mp4`}></video>
+            </div>
+            <div class="vid">
+              <span class="tag after">After</span>
+              <video controls playsinline preload="none" poster={`/book-videos/${p.after}.jpg`} src={`/book-videos/${p.after}.mp4`}></video>
+            </div>
+          </div>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <p class="label">What's inside</p>
+      <h2 class="h2">Four short chapters and a prompt pack</h2>
+    </div>
+    <ol class="toc">
+      {chapters.map((c) => (
+        <li><span class="n">{c.n}</span><span class="t">{c.t}</span><span class="d">{c.d}</span></li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <p class="label">How it works</p>
+      <h2 class="h2">You direct. Claude edits.</h2>
+    </div>
+    <ol class="steps">
+      {steps.map((s, i) => (
+        <li><span class="sn">{String(i + 1).padStart(2, '0')}</span><h3>{s.t}</h3><p>{s.d}</p></li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap section end">
+    <div class="about">
+      <p class="label">Who wrote it</p>
+      <p class="me">I'm Imisioluwa Obaseki, a full stack engineer. I edit my own videos this way, and I wrote down everything that worked and everything that went wrong, so you can skip the mistakes.</p>
+      <div class="links">
+        <a class="btn" href="/#projects">See my projects</a>
+        <a class="btn" href={BOOKING_URL} target="_blank" rel="noopener">Book a call</a>
+      </div>
+    </div>
+    <div class="last">
+      <h2 class="h2">Get the book</h2>
+      <p class="sub">Free, no sign-up. Read it yourself, or hand it to your Claude and let it set you up.</p>
+      <a class="btn btn-primary dl" href={PDF} download={FILE}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11" /><path d="m7 11 5 5 5-5" /><path d="M5 20h14" /></svg>
+        Download the free PDF
+      </a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center;
+    padding: 72px 0 40px;
+  }
+  .copy { display: flex; flex-direction: column; gap: 18px; }
+  h1 { font-size: clamp(40px, 6.4vw, 76px); font-weight: 800; letter-spacing: -.035em; line-height: 1.02; text-wrap: balance; }
+  .cta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+  .facts { font-family: var(--mono); font-size: 13px; color: var(--dim); }
+  .dl svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .dl:hover svg { animation: dip .7s cubic-bezier(.34, 1.56, .64, 1); }
+  @keyframes dip { 40% { transform: translateY(3px); } }
+  .cover {
+    justify-self: center; width: min(100%, 380px); border-radius: 6px; overflow: hidden;
+    box-shadow: 0 30px 60px rgba(30, 18, 8, .28), 0 4px 12px rgba(30, 18, 8, .18);
+    transform: rotate(2deg); transition: transform .4s cubic-bezier(.2, .8, .2, 1);
+  }
+  .cover:hover { transform: rotate(0deg) translateY(-4px); }
+  .cover img { width: 100%; height: auto; }
+
+  .sub { color: var(--dim); font-size: 17px; max-width: 620px; }
+
+  .pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .pair { margin: 0; padding: 18px; border: 1px solid var(--br); border-radius: 14px; background: var(--bg1); }
+  figcaption { font-weight: 700; font-size: 17px; margin-bottom: 14px; }
+  .vids { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .vid { position: relative; }
+  .vid video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 10px; background: #000; display: block; }
+  .tag {
+    position: absolute; top: 10px; left: 10px; z-index: 1; pointer-events: none;
+    font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase;
+    padding: 4px 8px; border-radius: 6px; background: rgba(23, 17, 13, .78); color: #f2e8dc;
+  }
+  .tag.after { background: var(--acc); color: var(--bg); }
+
+  .toc { list-style: none; padding: 0; border-top: 1px solid var(--br); }
+  .toc li {
+    display: grid; grid-template-columns: 56px minmax(0, 300px) 1fr; gap: 20px; align-items: baseline;
+    padding: 22px 0; border-bottom: 1px solid var(--br);
+  }
+  .n { font-family: var(--mono); font-size: 15px; color: var(--acc); }
+  .t { font-weight: 800; font-size: 20px; letter-spacing: -.01em; }
+  .d { color: var(--dim); font-size: 16px; }
+
+  .steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .steps li { display: flex; flex-direction: column; gap: 10px; padding-top: 18px; border-top: 2px solid var(--ink); }
+  .sn { font-family: var(--mono); font-size: 13px; color: var(--acc); }
+  .steps h3 { font-size: 21px; font-weight: 800; letter-spacing: -.01em; }
+  .steps p { color: var(--dim); font-size: 16px; }
+
+  .end { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .about { display: flex; flex-direction: column; gap: 14px; }
+  .me { font-size: 19px; line-height: 1.55; max-width: 520px; }
+  .links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
+  .last {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 14px;
+    padding: 32px; border-radius: 14px; background: var(--bg1); border: 1px solid var(--br);
+  }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; gap: 40px; padding: 40px 0 8px; }
+    .cover { width: min(78%, 320px); }
+    .pairs, .end { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; gap: 24px; }
+    .toc li { grid-template-columns: 36px 1fr; gap: 6px 14px; }
+    .d { grid-column: 2; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cover, .cover:hover { transform: none; }
+    .dl:hover svg { animation: none; }
+  }
+</style>
