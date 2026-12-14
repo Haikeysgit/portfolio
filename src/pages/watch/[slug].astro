@@ -21,13 +21,13 @@ const { video } = Astro.props;
       <p class="from">From the book <strong>Edit Your Videos with Claude</strong></p>
       <h1>{video.title}</h1>
       <div class="frame">
-        <iframe
-          src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0&playsinline=1`}
-          title={video.title}
-          allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowfullscreen
-          loading="eager"
-        ></iframe>
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          poster={`/book-videos/${video.slug}.jpg`}
+          src={`/book-videos/${video.slug}.mp4`}
+        ></video>
       </div>
       <a class="back" href="/">obaseki.dev</a>
     </main>
@@ -40,7 +40,7 @@ const { video } = Astro.props;
   .from { margin: 0; color: var(--dim); font-size: 14px; text-align: center; }
   h1 { margin: 0; font-size: 22px; line-height: 1.2; text-align: center; letter-spacing: -0.01em; }
   .frame { width: min(100%, 360px); aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #000; box-shadow: var(--shadow); }
-  iframe { width: 100%; height: 100%; border: 0; display: block; }
+  video { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
   .back { color: var(--acc); font-family: var(--mono); font-size: 13px; text-decoration: none; margin-top: 6px; }
   .back:hover { text-decoration: underline; }
 </style>
