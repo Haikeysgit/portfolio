@@ -13,14 +13,14 @@
   </a>
 </section>
 <script>
-  // Shows the download count once it reaches 20. Below that, or if the counter is unavailable, nothing shows.
+  // Shows the download count from the first download. If the counter is unavailable, nothing shows.
   const el = document.querySelector<HTMLElement>('[data-book-count]');
   if (el) {
     fetch('/api/downloads')
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         const n = d && typeof d.count === 'number' ? d.count : 0;
-        if (n >= 20) { el.textContent = ` · ${n.toLocaleString('en')} downloads`; el.hidden = false; }
+        if (n >= 1) { el.textContent = ` · ${n.toLocaleString('en')} ${n === 1 ? 'download' : 'downloads'}`; el.hidden = false; }
       })
       .catch(() => {});
   }
