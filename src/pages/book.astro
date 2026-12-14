@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
-import { BOOKING_URL } from '../data/socials';
+import { BOOKING_URL, SOCIALS } from '../data/socials';
 import BookFeedback from '../components/BookFeedback.astro';
 
 const PDF = '/api/download';
+const X = SOCIALS.find((s) => s.label === 'X');
 const FILE = 'Edit-Your-Videos-with-Claude.pdf';
 
 const pairs = [
@@ -22,7 +23,7 @@ const chapters = [
 const steps = [
   { t: 'Set up once', d: 'Paste the setup prompt and let Claude install the tools.' },
   { t: 'Send your video', d: 'Copy its path, paste it into Claude, and say what you want.' },
-  { t: 'Prompt until you love it', d: 'Bigger captions, more motion, a warmer colour. Each change is one message.' },
+  { t: 'Prompt until you love it', d: "Tell Claude what you'd change, the way you'd tell an editor, until you're happy with it." },
 ];
 ---
 <Base
@@ -105,6 +106,7 @@ const steps = [
         <a class="btn" href="/#projects">See my projects</a>
         <a class="btn" href={BOOKING_URL} target="_blank" rel="noopener">Book a call</a>
       </div>
+      {X && <a class="xlink" href={X.href} target="_blank" rel="noopener">Follow me on X for more <span aria-hidden="true">↗</span></a>}
     </div>
     <div class="last">
       <h2 class="h2">Get the book</h2>
@@ -186,6 +188,8 @@ const steps = [
   .end { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
   .about { display: flex; flex-direction: column; gap: 14px; }
   .me { font-size: 19px; line-height: 1.55; max-width: 520px; }
+  .xlink { margin-top: 4px; font-weight: 700; font-size: 15px; color: var(--acc); text-decoration: none; }
+  .xlink:hover { text-decoration: underline; text-underline-offset: 3px; }
   .links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
   .last {
     display: flex; flex-direction: column; align-items: flex-start; gap: 14px;
