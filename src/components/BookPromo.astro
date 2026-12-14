@@ -1,0 +1,51 @@
+<section id="book" class="wrap section">
+  <div class="section-head">
+    <p class="label">Free book</p>
+    <h2 class="h2">Edit your videos with Claude</h2>
+  </div>
+  <a class="book" href="/book" data-press>
+    <span class="cover"><img src="/book/cover.jpg" alt="" width="800" height="1134" loading="lazy" decoding="async" /></span>
+    <span class="txt">
+      <span class="d">How I turn raw talking-head clips into edits that look like a pro made them, by telling Claude what I want. Setup, prompts, before-and-after videos, and the mistakes to skip.</span>
+      <span class="meta">Free · 20 pages · PDF<span class="count" data-book-count hidden></span></span>
+      <span class="go">Get the free book <span aria-hidden="true">→</span></span>
+    </span>
+  </a>
+</section>
+<script>
+  // Shows the download count from the first download. If the counter is unavailable, nothing shows.
+  const el = document.querySelector<HTMLElement>('[data-book-count]');
+  if (el) {
+    fetch('/api/downloads')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        const n = d && typeof d.count === 'number' ? d.count : 0;
+        if (n >= 1) { el.textContent = ` · ${n.toLocaleString('en')} ${n === 1 ? 'download' : 'downloads'}`; el.hidden = false; }
+      })
+      .catch(() => {});
+  }
+</script>
+<style>
+  .book {
+    display: flex; align-items: center; gap: 32px; padding: 24px; text-decoration: none;
+    border: 1px solid var(--br); border-radius: 14px; background: var(--bg1);
+  }
+  .book:hover { border-color: var(--acc); }
+  .cover {
+    flex-shrink: 0; width: 150px; border-radius: 4px; overflow: hidden;
+    box-shadow: 0 14px 30px rgba(30, 18, 8, .25); transform: rotate(-2deg);
+    transition: transform .35s cubic-bezier(.2, .8, .2, 1);
+  }
+  .book:hover .cover { transform: rotate(0deg) translateY(-3px); }
+  .cover img { width: 100%; height: auto; }
+  .txt { display: flex; flex-direction: column; gap: 10px; max-width: 620px; }
+  .d { font-size: 17px; line-height: 1.55; }
+  .meta { font-family: var(--mono); font-size: 12.5px; color: var(--dim); }
+  .go { font-weight: 700; color: var(--acc); font-size: 15px; }
+  .book:hover .go span { display: inline-block; transform: translateX(3px); transition: transform .2s; }
+  @media (max-width: 600px) {
+    .book { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .cover { width: 130px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .cover, .book:hover .cover { transform: none; } }
+</style>

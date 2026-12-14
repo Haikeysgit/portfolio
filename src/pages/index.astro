@@ -6,6 +6,7 @@ import ProjectCard from '../components/ProjectCard.astro';
 import ProjectFilter from '../components/ProjectFilter.astro';
 import Skills from '../components/Skills.astro';
 import Certificates from '../components/Certificates.astro';
+import BookPromo from '../components/BookPromo.astro';
 import Contact from '../components/Contact.astro';
 import { sortByOrder } from '../lib/projects';
 
@@ -30,6 +31,7 @@ const projects = sortByOrder(await getCollection('projects'));
   </section>
   <Skills />
   <Certificates />
+  <BookPromo />
   <Contact />
 </Base>
 <style>
