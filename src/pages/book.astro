@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { BOOKING_URL } from '../data/socials';
 
-const PDF = '/book/edit-your-videos-with-claude.pdf';
+const PDF = '/api/download';
 const FILE = 'Edit-Your-Videos-with-Claude.pdf';
 
 const pairs = [
@@ -35,14 +35,14 @@ const steps = [
       <h1>Edit your videos with Claude</h1>
       <p class="lead">Captions, motion graphics and smooth zooms for your talking-head videos, the kind of edit people think a pro made. You describe it, Claude builds it.</p>
       <div class="cta">
-        <a class="btn btn-primary dl" href={PDF} download={FILE}>
+        <a class="btn btn-primary dl" href={PDF} download={FILE} rel="nofollow">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11" /><path d="m7 11 5 5 5-5" /><path d="M5 20h14" /></svg>
           Download the free PDF
         </a>
         <span class="facts">Free · 20 pages · PDF</span>
       </div>
     </div>
-    <a class="cover" href={PDF} download={FILE} aria-label="Download the book">
+    <a class="cover" href={PDF} download={FILE} rel="nofollow" aria-label="Download the book">
       <img src="/book/cover.jpg" alt="Cover of the book Edit your videos with Claude, by Imisioluwa Obaseki" width="800" height="1134" />
     </a>
   </section>
@@ -108,7 +108,7 @@ const steps = [
     <div class="last">
       <h2 class="h2">Get the book</h2>
       <p class="sub">Free, no sign-up. Read it yourself, or hand it to your Claude and let it set you up.</p>
-      <a class="btn btn-primary dl" href={PDF} download={FILE}>
+      <a class="btn btn-primary dl" href={PDF} download={FILE} rel="nofollow">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11" /><path d="m7 11 5 5 5-5" /><path d="M5 20h14" /></svg>
         Download the free PDF
       </a>

@@ -7,11 +7,24 @@
     <span class="cover"><img src="/book/cover.jpg" alt="" width="800" height="1134" loading="lazy" decoding="async" /></span>
     <span class="txt">
       <span class="d">How I turn raw talking-head clips into edits that look like a pro made them, by telling Claude what I want. Setup, prompts, before-and-after videos, and the mistakes to skip.</span>
-      <span class="meta">Free · 20 pages · PDF</span>
+      <span class="meta">Free · 20 pages · PDF<span class="count" data-book-count hidden></span></span>
       <span class="go">Get the free book <span aria-hidden="true">→</span></span>
     </span>
   </a>
 </section>
+<script>
+  // Shows the download count once it reaches 20. Below that, or if the counter is unavailable, nothing shows.
+  const el = document.querySelector<HTMLElement>('[data-book-count]');
+  if (el) {
+    fetch('/api/downloads')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        const n = d && typeof d.count === 'number' ? d.count : 0;
+        if (n >= 20) { el.textContent = ` · ${n.toLocaleString('en')} downloads`; el.hidden = false; }
+      })
+      .catch(() => {});
+  }
+</script>
 <style>
   .book {
     display: flex; align-items: center; gap: 32px; padding: 24px; text-decoration: none;
