@@ -5,7 +5,7 @@ export default async function handler(req, res) {
   let count = 0;
   try { count = Number(await redis('get', KEY)) || 0; } catch {}
   res.setHeader('Content-Type', 'application/json');
-  res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
+  res.setHeader('Cache-Control', 'public, s-maxage=30');
   res.setHeader('X-Robots-Tag', 'noindex');
   res.end(JSON.stringify({ count }));
 }

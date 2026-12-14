@@ -1,0 +1,69 @@
+---
+import { EMAIL } from '../data/socials';
+// Same Web3Forms key as the contact form. Public by design: it can only send to the inbox it was created for.
+const WEB3FORMS_KEY = '044902a1-2efc-45f2-bb4e-2d82bab2901a';
+---
+<section id="feedback" class="wrap section">
+  <div class="box">
+    <div>
+      <p class="label">Feedback</p>
+      <h2 class="h2">Read it? Tell me what you think</h2>
+      <p class="sub">What helped, what was unclear, what you made with it. It comes straight to my inbox.</p>
+    </div>
+    <form action="https://api.web3forms.com/submit" method="POST" data-feedback>
+      <input type="hidden" name="access_key" value={WEB3FORMS_KEY} />
+      <input type="hidden" name="subject" value="Book feedback from obaseki.dev" />
+      <input type="hidden" name="from_name" value="Edit your videos with Claude: feedback" />
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <label>Your feedback<textarea name="message" rows="5" required></textarea></label>
+      <label>Your email <span class="opt">(optional, if you'd like a reply)</span><input type="email" name="email" autocomplete="email" /></label>
+      <button class="btn btn-primary" type="submit">Send feedback</button>
+      <p class="status" role="status" aria-live="polite" data-status></p>
+    </form>
+  </div>
+</section>
+<script define:vars={{ email: EMAIL }}>
+  // Send in the background and say what happened. If sending fails, show the address so no feedback is lost.
+  const form = document.querySelector('[data-feedback]');
+  const status = form.querySelector('[data-status]');
+  const btn = form.querySelector('button[type="submit"]');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    status.className = 'status';
+    status.textContent = '';
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.success === false) throw new Error(data.message || 'Send failed');
+      form.reset();
+      status.classList.add('ok');
+      status.textContent = 'Thank you. I read every message.';
+    } catch {
+      status.classList.add('err');
+      status.innerHTML = `That didn't send. Please email me at <a href="mailto:${email}">${email}</a>.`;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Send feedback';
+    }
+  });
+</script>
+<style>
+  .box { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; background: var(--bg1); border: 1px solid var(--br); border-radius: 18px; padding: 44px; }
+  .h2 { margin: 10px 0 12px; }
+  .sub { color: var(--dim); font-size: 17px; max-width: 440px; }
+  form { display: flex; flex-direction: column; gap: 16px; }
+  label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 15px; }
+  .opt { font-weight: 400; color: var(--dim); }
+  input, textarea { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--br); border-radius: 8px; padding: 12px 14px; }
+  input:focus, textarea:focus { outline: 2px solid var(--acc); outline-offset: 1px; }
+  button { align-self: flex-start; }
+  button:disabled { opacity: .7; cursor: progress; }
+  .hp { position: absolute; left: -9999px; }
+  .status { font-size: 15px; font-weight: 600; min-height: 1px; }
+  .status.ok { color: var(--acc); }
+  .status.err { color: var(--ink); }
+  .status :global(a) { color: var(--acc); }
+  @media (max-width: 900px) { .box { grid-template-columns: 1fr; padding: 28px 22px; gap: 28px; } }
+</style>

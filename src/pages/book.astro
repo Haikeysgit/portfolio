@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { BOOKING_URL } from '../data/socials';
+import BookFeedback from '../components/BookFeedback.astro';
 
 const PDF = '/api/download';
 const FILE = 'Edit-Your-Videos-with-Claude.pdf';
@@ -114,6 +115,8 @@ const steps = [
       </a>
     </div>
   </section>
+
+  <BookFeedback />
 </Base>
 
 <style>
