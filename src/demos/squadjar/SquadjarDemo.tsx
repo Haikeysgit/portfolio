@@ -303,7 +303,7 @@ export default function SquadjarDemo({ onReset }: { onReset?: () => void }) {
               <div className="sq-testcard">
                 <span className="sq-label">Card</span>
                 <span className="sq-mono">4084 0840 8408 4081 · 12/30 · 408</span>
-                <small>Test mode: no real card is charged.</small>
+                <small>Test mode: no card is charged.</small>
               </div>
               <button type="button" className="sq-btn-primary sq-push" disabled={busy} onClick={addMoney}>
                 {busy ? 'Adding…' : `Add ${naira(addAmt)}`}
@@ -330,7 +330,7 @@ export default function SquadjarDemo({ onReset }: { onReset?: () => void }) {
                   <button key={a} type="button" aria-pressed={wdAmt === a} onClick={() => setWdAmt(a)}>{a === w.balance ? `All · ${naira(a)}` : naira(a)}</button>
                 ))}
               </div>
-              <p className="sq-small">Test mode: no real money is sent to your bank.</p>
+              <p className="sq-small">Test mode: no money is sent to your bank.</p>
               <button type="button" className="sq-btn-ink sq-push" disabled={wdAmt > w.balance || wdAmt <= 0} onClick={() => setWdStep('confirm')}>
                 {wdAmt > w.balance ? 'Not enough balance' : `Withdraw ${naira(wdAmt)}`}
               </button>

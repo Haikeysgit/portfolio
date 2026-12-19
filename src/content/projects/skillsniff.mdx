@@ -34,7 +34,7 @@ skillsniff checks a skill first. It reads every instruction and every script, ne
 I built skillsniff alone, from the design spec to the releases.
 
 - **The scan engine** (Rust). It fetches a skill into quarantine, pins the exact commit, and runs four checks: the instructions, the scripts, hidden content, and changes to agent configuration.
-- **Real parsing of scripts.** Python, JavaScript, TypeScript, Bash and PowerShell are parsed with tree-sitter, not matched with patterns, so the engine can follow a secret like `~/.aws/credentials` into a network call.
+- **Parsed scripts.** Python, JavaScript, TypeScript, Bash and PowerShell are parsed with tree-sitter, not matched with patterns, so the engine can follow a secret like `~/.aws/credentials` into a network call.
 - **The CLI and the agent skill.** Your agent calls skillsniff before it installs any skill, shows you the verdict, and installs only the copy that was checked. `skillsniff setup` adds the skill to Claude Code and Codex.
 - **The release pipeline.** Builds for macOS, Windows and Linux, with checksums and signed build provenance, a check that the Linux build comes out byte-for-byte the same twice, and installs through Homebrew and Scoop.
 - **The website.** Paste a skill link, or a whole repository, and get the verdict in the browser. It finds every skill in a repository through the GitHub API, scans them in parallel at one commit, and shows each finding next to the code. Every result has a share link and a badge for skill authors.

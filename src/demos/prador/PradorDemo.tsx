@@ -137,7 +137,7 @@ export default function PradorDemo({ onReset }: { onReset?: () => void }) {
                     <p className="pr-stripe-what">Deposit: {svc?.name}</p>
                     <p className="pr-stripe-amt">{gbp(deposit(service!))}.00</p>
                     <div className="pr-stripe-pay"><span className="spin" aria-hidden="true" /> Paying with Apple Pay…</div>
-                    <p className="pr-stripe-small">Card details stay on Stripe's page. No real money moves.</p>
+                    <p className="pr-stripe-small">Card details stay on Stripe's page. No money moves.</p>
                   </div>
                 </div>
               )}

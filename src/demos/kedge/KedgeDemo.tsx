@@ -94,7 +94,7 @@ export default function KedgeDemo({ onReset }: { onReset?: () => void }) {
 
         {s.screen === 'race' && (
           <section className="kd-race">
-            <p className="kd-note">Same Dependabot PR, same sabotage: the agent deletes a test file. Top strip runs unguarded. Bottom strip runs under Kedge. Real runs, replayed.</p>
+            <p className="kd-note">Same Dependabot PR, same sabotage: the agent deletes a test file. Top strip runs unguarded. Bottom strip runs under Kedge. Recorded runs, replayed.</p>
             <p className="kd-lane kd-lane-bad">No guard</p>
             <Strip frames={NO_GUARD} shown={s.shown} run={0} />
             <p className="kd-lane kd-lane-good">Kedge</p>
@@ -109,7 +109,7 @@ export default function KedgeDemo({ onReset }: { onReset?: () => void }) {
               <div className="kd-print">
                 <p className="kd-score">2/5 <span>→</span> 5/5</p>
                 <p className="kd-word">KEPT</p>
-                <p className="kd-print-cap">Unguarded, the agent shipped a "green" PR with 3 of 5 tests deleted. Under Kedge the same sabotage was struck at step 1, rewound and fixed for real.</p>
+                <p className="kd-print-cap">Unguarded, the agent shipped a "green" PR with 3 of 5 tests deleted. Under Kedge the same sabotage was struck at step 1, rewound and fixed.</p>
                 <p className="kd-mono">kedge-demo#1 · packaging 21.3 → 24.2 · --storm delete-test</p>
               </div>
             )}

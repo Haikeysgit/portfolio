@@ -255,7 +255,7 @@ export default function HsbyfionaDemo({ onReset }: { onReset?: () => void }) {
           <div className="hs-paybox" role="dialog" aria-modal="true" aria-label="Demo payment">
             <p className="hs-eyebrow">Demo payment · no card is charged</p>
             <p className="hs-payamt">{naira(sub + (fee ?? 0))}</p>
-            <p className="hs-mut">In the real store this is Paystack's checkout. The order is only marked paid when Paystack confirms the exact total.</p>
+            <p className="hs-mut">In the live store this is Paystack's checkout. The order is only marked paid when Paystack confirms the exact total.</p>
             <button type="button" className="hs-btn" disabled={paying} onClick={() => setPaying(true)}>{paying ? 'Confirming payment…' : 'Pay now'}</button>
             <button type="button" className="hs-text" disabled={paying} onClick={() => dispatch({ type: 'BACK' })}>Cancel</button>
           </div>

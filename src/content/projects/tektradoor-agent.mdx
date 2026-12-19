@@ -20,7 +20,7 @@ import Flow from '../../components/Flow.astro';
 
 Tektradoor's first trading bot didn't work. Too many things went wrong to patch, so we shut it down and started over, in public.
 
-The hardest problem in automated trading isn't writing a strategy. It's knowing whether a strategy really works, or whether it only looks good because someone kept adjusting it until the backtest did. A result you can tune after the fact proves nothing.
+The hardest problem in automated trading isn't writing a strategy. It's knowing whether a strategy works, or whether it only looks good because someone kept adjusting it until the backtest did. A result you can tune after the fact proves nothing.
 
 ## What I built
 
@@ -44,7 +44,7 @@ Before writing a new agent, I built the test system it has to pass: `tektradoor-
 
 - **The test system comes before the agent.** A new strategy is only worth building if there's a way to judge it that can't be tuned afterwards.
 - **Every result gets posted, losses included.**
-- **The rig states its own limits.** Whoever holds a repository can rewrite its history, so the git checks only catch mistakes. The real proof is outside the repo: the public fingerprint posts, GitHub's push times and the Bitcoin-anchored timestamps.
+- **The rig states its own limits.** Whoever holds a repository can rewrite its history, so the git checks only catch mistakes. The stronger proof is outside the repo: the public fingerprint posts, GitHub's push times and the Bitcoin-anchored timestamps.
 
 ## Results
 

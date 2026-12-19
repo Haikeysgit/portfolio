@@ -29,7 +29,7 @@ Kedge supervises the agent instead of trusting its report. It points an agent at
 Kedge was a two-person build for neatHack (October 10–12, 2026). My teammate Farouk wrote the supervisor loop and the drift checks. My part was the proof that Kedge works:
 
 - **Sabotage modes** (`--storm`). They make the agent cheat on purpose, for example by deleting a test right after its first step, so a run shows whether the supervisor catches it. Every before-and-after number came from these runs.
-- **The test set.** I picked the 10 real failing dependency pull requests Kedge was measured on, and swapped out the weak ones (one was already passing, one was closed).
+- **The test set.** I picked the 10 failing dependency pull requests Kedge was measured on, and swapped out the weak ones (one was already passing, one was closed).
 - **CI context for the agent.** When CI fails, the agent gets the error section of the log, trimmed down, not the whole log.
 - **CI results in the report.** Kedge waits for CI on the draft pull request and adds the result and a timeline chart to its report.
 - **The evidence page and the business plan** the judges read.
@@ -52,7 +52,7 @@ Kedge was a two-person build for neatHack (October 10–12, 2026). My teammate F
 
 ## What went wrong
 
-Running Kedge on real repositories found two bugs in Kedge itself. When every test was deleted, it read the result as "unknown" instead of a regression. And it counted the starting tests from import errors instead of real tests. Both were fixed before the final runs, and Kedge now reads the true test count from the base branch.
+Running Kedge on the test set found two bugs in Kedge itself. When every test was deleted, it read the result as "unknown" instead of a regression. And it counted the starting tests from import errors instead of the tests themselves. Both were fixed before the final runs, and Kedge now reads the true test count from the base branch.
 
 One target in the test set was already passing when we ran it, so the accurate count is 4 green out of the 9 that were failing.
 
@@ -60,7 +60,7 @@ One target in the test set was already passing when we ran it, so the accurate c
 
 - Unsupervised, the agent shipped a "green" pull request with **2 of 5 tests** and said "Fixed" ([kedge-demo#9](https://github.com/faroukobayanju/kedge-demo/pull/9)).
 - Under Kedge, the same sabotage was caught at step 1, rolled back, and the pull request shipped with **5 of 5** ([kedge-demo#10](https://github.com/faroukobayanju/kedge-demo/pull/10)). A repeat run gave the same result.
-- Across the real failing pull requests, Kedge turned 4 of the 9 fixable ones green, unattended.
+- Across the failing pull requests in the test set, Kedge turned 4 of the 9 fixable ones green, unattended.
 - Kedge placed **14th of 205** projects at neatHack. Two startups contacted me about using it.
 {/* TODO(verify): the reason given for trimming CI logs (context flooding) is inferred from the code. */}
 {/* TODO(verify): "Two startups contacted me about using it" — stated by Obaseki in chat; no written source. */}
