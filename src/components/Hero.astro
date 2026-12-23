@@ -6,7 +6,6 @@ import { highlights } from '../data/highlights';
     <h1>Software Engineer.</h1>
     <div class="copy">
       <p>I build across full-stack, AI and blockchain engineering.</p>
-      <p>I build full-stack software, AI agents that work independently, and tools that keep them in check.</p>
       <p>I also write smart contracts in Solidity and Rust, with security reviews and fuzz testing before deployment.</p>
     </div>
     <div class="ctas">
@@ -46,9 +45,10 @@ import { highlights } from '../data/highlights';
 <style>
   .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; padding: 20px 0 56px; }
   h1 { font-size: clamp(38px, 5.4vw, 64px); font-weight: 800; line-height: 1.04; letter-spacing: -.03em; margin: 0; }
-  .copy { display: grid; gap: 14px; margin-top: 22px; max-width: 540px; }
-  .copy p { color: var(--dim); font-size: 17.5px; line-height: 1.6; }
-  .copy p:first-child { color: var(--ink); font-weight: 600; }
+  .copy { display: grid; gap: 12px; margin-top: 20px; max-width: 520px; }
+  .copy p { color: var(--dim); font-size: 17.5px; line-height: 1.6; max-width: 46ch; }
+  /* The one-line summary reads as a subtitle to the headline, a clear step up from the body. */
+  .copy p:first-child { color: var(--ink); font-size: 22px; font-weight: 700; line-height: 1.35; letter-spacing: -.012em; max-width: 24ch; }
   .ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
 
   /* View resume + download, joined like one control. */
@@ -92,9 +92,10 @@ import { highlights } from '../data/highlights';
   @media (max-width: 600px) {
     /* Tight top so the photo starts higher; the title fits on one line. */
     .hero { gap: 40px; padding: 14px 0 24px; }
-    h1 { font-size: clamp(30px, 9.7vw, 38px); white-space: nowrap; margin-bottom: 4px; }
+    h1 { font-size: clamp(30px, 9.7vw, 38px); white-space: nowrap; margin-bottom: 18px; }
     .copy { gap: 18px; margin-top: 0; }
     .copy p { font-size: 16px; line-height: 1.65; }
+    .copy p:first-child { font-size: 19px; line-height: 1.35; }
     .ctas { flex-wrap: nowrap; gap: 8px; margin-top: 36px; }
     .ctas > .btn, .resume { flex: 1 1 auto; }
     .ctas .btn { justify-content: center; padding: 11px 10px; font-size: 13.5px; border-radius: 8px; white-space: nowrap; }
