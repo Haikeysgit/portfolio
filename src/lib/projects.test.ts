@@ -1,5 +1,39 @@
 import { describe, expect, it } from 'vitest';
-import { matchesFilter, sortByOrder, trackLabel } from './projects';
+import { featuredProjects, featuredShots, matchesFilter, sortByOrder, trackLabel } from './projects';
+
+type Shot = { src: string; alt: string; device: 'desktop' | 'mobile' };
+const proj = (id: string, rank?: number, shots: Shot[] = [], extra: { desktop?: string; mobile?: string } = {}) => ({
+  id,
+  data: { order: 1, cover: `/${id}/cover.webp`, shots, featured: rank === undefined ? undefined : { rank, role: 'Engineer', ...extra } },
+});
+
+describe('featuredProjects', () => {
+  it('keeps only featured projects, ordered by rank', () => {
+    const out = featuredProjects([proj('a', 3), proj('b'), proj('c', 1), proj('d', 2)]);
+    expect(out.map((p) => p.id)).toEqual(['c', 'd', 'a']);
+  });
+  it('shows at most three, so the homepage never grows', () => {
+    const out = featuredProjects([proj('a', 1), proj('b', 2), proj('c', 3), proj('d', 4)]);
+    expect(out.map((p) => p.id)).toEqual(['a', 'b', 'c']);
+  });
+});
+
+describe('featuredShots', () => {
+  const shots: Shot[] = [
+    { src: '/d1', alt: 'd1', device: 'desktop' },
+    { src: '/d2', alt: 'd2', device: 'desktop' },
+    { src: '/m1', alt: 'm1', device: 'mobile' },
+  ];
+  it('uses the first laptop and first phone screenshot by default', () => {
+    expect(featuredShots(proj('a', 1, shots).data)).toEqual({ desktop: '/d1', mobile: '/m1' });
+  });
+  it('uses the chosen screenshots when the project names them', () => {
+    expect(featuredShots(proj('a', 1, shots, { desktop: '/d2' }).data)).toEqual({ desktop: '/d2', mobile: '/m1' });
+  });
+  it('falls back to the cover and no phone when there are no screenshots', () => {
+    expect(featuredShots(proj('a', 1).data)).toEqual({ desktop: '/a/cover.webp', mobile: undefined });
+  });
+});
 
 describe('matchesFilter', () => {
   it('matches a multi-track project on any of its tracks', () => expect(matchesFilter(['ai', 'blockchain'], 'blockchain')).toBe(true));

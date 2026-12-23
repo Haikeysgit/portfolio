@@ -19,6 +19,17 @@ const projects = defineCollection({
     shots: z
       .array(z.object({ src: z.string(), alt: z.string(), device: z.enum(['desktop', 'mobile']) }))
       .default([]),
+    /** Shown big on the homepage. rank 1 comes first; only the top three are shown. */
+    featured: z
+      .object({
+        rank: z.number().int().min(1),
+        /** Short job title, e.g. "AI Engineer". The full role stays on the project page. */
+        role: z.string(),
+        /** Screenshots for the panel. Default: the first desktop and first mobile shot. */
+        desktop: z.string().optional(),
+        mobile: z.string().optional(),
+      })
+      .optional(),
     demo: z.enum(['squadjar', 'kedge', 'hsbyfiona', 'bulkhead', 'prador']).optional(),
   }),
 });

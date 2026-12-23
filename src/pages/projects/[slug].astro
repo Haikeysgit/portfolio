@@ -29,7 +29,7 @@ const { Content } = await render(project);
 <Base title={`${project.data.name} | Obaseki`} description={project.data.summary} image={`/images/projects/${project.id}/og.jpg`}>
   <nav class="pbar" aria-label="Project navigation">
     <div class="wrap pbar-in">
-      <a href="/#projects" class="pbar-back">← All projects</a>
+      <a href="/projects" class="pbar-back">← All projects</a>
       <span class="pbar-name">{project.data.name}</span>
       <a href={`/projects/${next.id}`} class="pbar-next" aria-label={`Next project: ${next.name}`}>Next →</a>
     </div>
