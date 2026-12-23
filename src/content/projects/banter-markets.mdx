@@ -1,0 +1,79 @@
+---
+name: "Banter Markets"
+tracks: ["ai", "blockchain", "app"]
+summary: "An AI prediction market that lives in your group chat. BanterAI turns football arguments into live markets, and a smart contract pays whoever called it right."
+proof: "AI agent, smart contract, backend and app, all built solo. Live on Stellar testnet."
+role: "I built all of it alone: the product design, the AI agent, the smart contract in Rust, the pricing and settlement engine, the backend and the web app."
+stack: ["Rust", "Smart contracts", "AI agents", "LLM APIs", "TypeScript", "Node.js", "PostgreSQL", "React", "Passkeys"]
+links:
+  - { label: "Live", href: "https://banter.obaseki.dev" }
+  - { label: "Code", href: "https://github.com/Haikeysgit/banter-markets" }
+order: 0.5
+featured: { rank: 1, role: "Full Stack, AI & Smart Contract Engineer (solo)", desktop: "/images/projects/banter-markets/desktop-home.webp", mobile: "/images/projects/banter-markets/mobile-home.webp" }
+cover: "/images/projects/banter-markets/cover.webp"
+shots:
+  - { src: "/images/projects/banter-markets/desktop-home.webp", alt: "Banter Markets home on a laptop: a test dollar balance, circles of friends, an open position and public markets", device: desktop }
+  - { src: "/images/projects/banter-markets/desktop-chat.webp", alt: "A circle's chat with a live market made by BanterAI: Will Manchester United be relegated this season?", device: desktop }
+  - { src: "/images/projects/banter-markets/desktop-matchday.webp", alt: "Matchday: public football markets with a live chance and Yes and No prices", device: desktop }
+  - { src: "/images/projects/banter-markets/mobile-home.webp", alt: "Banter Markets home on a phone, with the balance card and three circles of friends", device: mobile }
+  - { src: "/images/projects/banter-markets/mobile-chat.webp", alt: "A circle's chat on a phone, with friends taking Yes and No on a market", device: mobile }
+  - { src: "/images/projects/banter-markets/mobile-pick.webp", alt: "Picking a side on a phone: the amount, the payout and the Confirm button", device: mobile }
+demo: banter
+---
+
+import Flow from '../../components/Flow.astro';
+
+## The problem
+
+Football group chats are full of predictions. Someone says "Haaland is scoring on Saturday", someone else says "No chance", and that's where it ends. By Monday everyone remembers it differently and nobody has paid.
+
+On a betting app you're on your own against a company. Prediction market sites are separate from the chat, somebody else writes the questions, and you often need a crypto wallet before you can start.
+
+I wanted it to happen inside the chat. You say what you think, an AI agent turns it into a market with a price, and your friends take sides. A smart contract holds the money until the match is over.
+
+## What I built
+
+There are five main parts, and I designed and built all of them.
+
+- **BanterAI, the agent that makes the markets.** It reads a chat message in plain English or light Pidgin and works out the player, the match, the stat and the number. It handles 16 kinds of claim, from "Saka scores 2+" to "United are going down", across six competitions. If it isn't sure which player or match you mean, it asks. It won't make a market out of an opinion like "Saka is the best winger". If you reply "make it 3+", it changes the market it just made.
+- **A prediction market in a smart contract.** Written in Rust. It holds everyone's money, sets the price from a shared pool, locks each payout when you confirm, and pays the winners. There's no withdraw function for me or anyone else.
+- **A pricing engine.** It works out the opening price from published match prices, a goals model, each player's scoring rate and injury news. For season markets it plays out the rest of the season 4,000 times and counts how often the claim comes true.
+- **A settlement engine.** After full time it looks up the result, compares two sources when there are two, records the outcome and starts the payouts by itself.
+- **The app.** It has live group chat, public markets, a ledger and a table of who calls it right. You sign up with your phone's own lock, so there's no password or seed phrase to keep, and the app pays the network fees.
+
+It runs on a public test network with free test dollars, so nobody can lose money.
+
+<Flow
+  steps={[
+    { label: 'A message in the chat', note: '"Haaland scores 2+"' },
+    { label: 'BanterAI makes the market', note: 'question, rules and a price', mine: true },
+    { label: 'Friends take sides', note: 'signed with a passkey, fee paid by the app', mine: true },
+    { label: 'The contract holds the money', note: 'each payout locked on confirm', mine: true },
+    { label: 'The result is checked', note: 'two sources must agree where two exist', mine: true },
+    { label: 'Winners are paid', note: 'by the contract, automatically', mine: true },
+  ]}
+/>
+
+## Key decisions
+
+- **BanterAI checks its own work.** "Saka plays" and "Saka starts" are different claims, because a substitute plays without starting. So after BanterAI drafts a market, a second AI check asks whether it settles exactly what the friend said. If it doesn't, BanterAI says what's missing.
+- **BanterAI has no access to money.** It writes markets and that's all. On every push, a check follows its code and fails the build if it can reach anything that signs a transaction.
+- **It keeps working when the AI is down.** If the first model provider fails it tries a second one, and after that it uses a rule-based reader I wrote for the common claims.
+- **Your payout is fixed when you confirm.** A winning share pays exactly $1, so the number of shares you get is your payout. Friends can still move the price for whoever comes next, but yours stays the same.
+- **Results need two sources when there are two.** If both cover a claim, they have to agree before anyone is paid. If only one does, the card says "Single source" before you take a side.
+- **There's a refund if no result comes.** After 72 hours without one, anyone can trigger a full refund from the contract. That works even if my server is offline.
+- **A dropped connection can't charge you twice.** The app follows up the signature you already gave and doesn't ask for a new one.
+
+## What went wrong
+
+The first pools were too small. A $300 position could push a 10% market up to 60%, so one friend could ruin the price for the whole group. I raised each pool to 50,000 test dollars. Now the largest position allowed, $500, moves a 10% or 50% market by less than two points.
+
+The app also remembered only one account per phone. I tried the demo on my own phone, logged out, and "Log in" kept taking me back to the demo instead of my account. I wrote a browser test that repeated those exact steps, watched it fail, then kept the two apart.
+
+## Results
+
+- Live at [banter.obaseki.dev](https://banter.obaseki.dev), with the code public under the MIT licence.
+- The [contract](https://stellar.expert/explorer/testnet/contract/CCNCYR3HAXGBDKMGRXKHDKE3IJQS2XITRZWVK6LH3CADPWSZ42SDFL56) and every payout can be checked on Stellar's public testnet.
+- Four contract tests each run 10,000 random trading sequences. After every one, the contract holds enough to pay everyone.
+- Over 380 server tests, 36 contract tests and 20 full journeys in a browser. One of them walks from the landing page to a paid-out market and fails if it takes more than two minutes.
+- Submitted to Stellar Hacks: Full Orbit in December 2026.

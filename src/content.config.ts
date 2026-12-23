@@ -30,7 +30,7 @@ const projects = defineCollection({
         mobile: z.string().optional(),
       })
       .optional(),
-    demo: z.enum(['squadjar', 'kedge', 'hsbyfiona', 'bulkhead', 'prador']).optional(),
+    demo: z.enum(['squadjar', 'kedge', 'hsbyfiona', 'bulkhead', 'prador', 'banter']).optional(),
   }),
 });
 

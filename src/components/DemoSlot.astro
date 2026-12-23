@@ -9,23 +9,26 @@ interface Props {
 }
 const p = Astro.props.project.data;
 // Demos that exist so far. A project whose demo is not built yet falls back to its screenshots.
-const built = ['squadjar', 'kedge', 'hsbyfiona', 'bulkhead', 'prador'];
+const built = ['squadjar', 'kedge', 'hsbyfiona', 'bulkhead', 'prador', 'banter'];
 const hasDemo = p.demo !== undefined && built.includes(p.demo);
 const extra =
   p.demo === 'kedge' ? 'It replays recorded runs.'
   : p.demo === 'bulkhead' ? 'The full demo site is at bulkheadai.vercel.app.'
   : 'No money moves.';
+// Built from the app's own code, so it's shown in the phone it was designed for.
+const phone = p.demo === 'banter';
 ---
 {hasDemo ? (
-  <div class="demo" data-haptic>
+  <div class:list={['demo', { phone }]} data-haptic>
     <div class="note">
       <p class="label">Interactive demo</p>
       <p class="note-t">
-        A small demo to give you a feel for {p.name}. It's not an exact copy of the app, so feel free to click around.
-        {extra}
+        {phone
+          ? `This is the ${p.name} app, built from the same code and running on sample data. Open a chat and type "@BanterAI Haaland scores 2+", or watch a market settle in a minute. ${extra}`
+          : `A small demo to give you a feel for ${p.name}. It's not an exact copy of the app, so feel free to click around. ${extra}`}
       </p>
     </div>
-    <DeviceFrame kind="auto">
+    <DeviceFrame kind={phone ? 'phone' : 'auto'}>
       {p.demo && <DemoHost demo={p.demo} client:visible />}
     </DeviceFrame>
   </div>
@@ -35,4 +38,6 @@ const extra =
 <style>
   .note { text-align: center; margin: 0 auto 18px; max-width: 620px; display: grid; gap: 6px; }
   .note-t { color: var(--dim); font-size: 15.5px; line-height: 1.55; margin: 0; }
+  /* Exactly as wide as the app's phone layout: 390px of screen and the frame's own 12px sides. */
+  .phone :global(.frame-phone) { max-width: 416px; }
 </style>

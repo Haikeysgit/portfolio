@@ -4,9 +4,10 @@ import KedgeDemo from './kedge/KedgeDemo';
 import HsbyfionaDemo from './hsbyfiona/HsbyfionaDemo';
 import BulkheadDemo from './bulkhead/BulkheadDemo';
 import PradorDemo from './prador/PradorDemo';
+import BanterDemo from './banter/BanterDemo';
 import './host.css';
 
-const DEMOS = { squadjar: SquadjarDemo, kedge: KedgeDemo, hsbyfiona: HsbyfionaDemo, bulkhead: BulkheadDemo, prador: PradorDemo };
+const DEMOS = { squadjar: SquadjarDemo, kedge: KedgeDemo, hsbyfiona: HsbyfionaDemo, bulkhead: BulkheadDemo, prador: PradorDemo, banter: BanterDemo };
 export type DemoName = keyof typeof DEMOS;
 
 /** Wraps a demo with a visible Reset. Reset remounts the demo, so every bit of its state starts over. */
